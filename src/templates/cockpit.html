@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LLMOps Live Operations Cockpit</title>
+<style>/*TAILWIND:BEGIN*/*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mr-1\.5{margin-right:.375rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.min-h-screen{min-height:100vh}.w-fit{width:-moz-fit-content;width:fit-content}.max-w-\[1400px\]{max-width:1400px}.max-w-\[85\%\]{max-width:85%}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1\.5{row-gap:.375rem}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-\[color\:var\(--line\)\]{border-color:var(--line)}.border-red-900{--tw-border-opacity:1;border-color:rgb(127 29 29/var(--tw-border-opacity,1))}.bg-\[\#0d141c\]{--tw-bg-opacity:1;background-color:rgb(13 20 28/var(--tw-bg-opacity,1))}.bg-\[\#16212d\]{--tw-bg-opacity:1;background-color:rgb(22 33 45/var(--tw-bg-opacity,1))}.bg-\[\#1f6feb\]{--tw-bg-opacity:1;background-color:rgb(31 111 235/var(--tw-bg-opacity,1))}.p-4{padding:1rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pt-2{padding-top:.5rem}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-\[\.2em\]{letter-spacing:.2em}.tracking-wider{letter-spacing:.05em}.text-\[color\:var\(--hit\)\]{color:var(--hit)}.text-\[color\:var\(--link\)\]{color:var(--link)}.text-\[color\:var\(--miss\)\]{color:var(--miss)}.text-\[color\:var\(--mute\)\]{color:var(--mute)}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.accent-\[\#a78bfa\]{accent-color:#a78bfa}.opacity-70{opacity:.7}.outline-none{outline:2px solid transparent;outline-offset:2px}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.hover\:bg-\[\#2b7bf5\]:hover{--tw-bg-opacity:1;background-color:rgb(43 123 245/var(--tw-bg-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-\[\#3b4b5c\]:focus{--tw-border-opacity:1;border-color:rgb(59 75 92/var(--tw-border-opacity,1))}.disabled\:opacity-50:disabled{opacity:.5}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}/*TAILWIND:END*/</style>
+<style>
+  :root { --bg:#0b0f14; --panel:#111821; --line:#1e2a36; --ink:#dbe5ee; --mute:#7d8fa1; --hit:#34d399; --miss:#f59e0b; --byp:#a78bfa; --link:#60a5fa; }
+  html,body { background:var(--bg); color:var(--ink); }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+  .kpi-val { font-size:1.9rem; line-height:1; font-weight:650; letter-spacing:-0.02em; }
+  .badge { display:inline-flex; align-items:center; gap:.4rem; border-radius:999px; padding:.2rem .65rem; font-size:.72rem; font-weight:600; border:1px solid; }
+  .b-hit { color:var(--hit); border-color:rgba(52,211,153,.45); background:rgba(52,211,153,.08); }
+  .b-miss { color:var(--miss); border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.08); }
+  .b-byp { color:var(--byp); border-color:rgba(167,139,250,.45); background:rgba(167,139,250,.08); }
+  .msg-a { cursor:pointer; transition:border-color .15s; border:1px solid var(--line); }
+  .msg-a:hover, .msg-a.sel { border-color:#3b4b5c; }
+  .msg-a.sel { box-shadow: 0 0 0 1px #3b4b5c inset; }
+  .wf-track { background:#0d141c; border-radius:4px; height:14px; position:relative; }
+  .wf-bar { position:absolute; top:0; height:14px; border-radius:4px; min-width:2px; }
+  .chip { border:1px solid var(--line); border-radius:999px; padding:.3rem .7rem; font-size:.75rem; color:var(--mute); }
+  .chip:hover { color:var(--ink); border-color:#3b4b5c; }
+  .dot { width:.5rem; height:.5rem; border-radius:999px; display:inline-block; }
+  #log::-webkit-scrollbar, #wf::-webkit-scrollbar { width:8px; }
+  #log::-webkit-scrollbar-thumb, #wf::-webkit-scrollbar-thumb { background:#1e2a36; border-radius:8px; }
+  .gauge { height:8px; border-radius:999px; background:#0d141c; position:relative; overflow:hidden; }
+  .gauge > span { position:absolute; left:0; top:0; bottom:0; border-radius:999px; }
+  .gauge > i { position:absolute; top:-3px; bottom:-3px; width:2px; background:#dbe5ee; }
+</style>
+</head>
+<body class="min-h-screen">
+<div class="max-w-[1400px] mx-auto px-5 py-5">
+
+  <!-- Header -->
+  <header class="flex flex-wrap items-end justify-between gap-4 mb-5">
+    <div>
+      <div class="text-xs uppercase tracking-[.2em] text-[color:var(--mute)]">OpsDesk · production-llmops-engine</div>
+      <h1 class="text-2xl font-semibold mt-1">LLMOps Live Operations Cockpit</h1>
+    </div>
+    <div id="status" class="flex flex-wrap gap-2 text-xs mono"></div>
+  </header>
+
+  <!-- KPI counters -->
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+    <div class="panel p-4"><div class="text-xs text-[color:var(--mute)]">Total Queries Processed</div><div id="k-total" class="kpi-val mono mt-2">0</div><div id="k-split" class="text-xs text-[color:var(--mute)] mt-2 mono">0 hits · 0 misses</div></div>
+    <div class="panel p-4"><div class="text-xs text-[color:var(--mute)]">Cache Hit Rate</div><div id="k-rate" class="kpi-val mono mt-2 text-[color:var(--hit)]">0.0%</div><div id="k-byp" class="text-xs text-[color:var(--mute)] mt-2 mono">0 bypassed</div></div>
+    <div class="panel p-4"><div class="text-xs text-[color:var(--mute)]">Cumulative Latency Saved</div><div id="k-lat" class="kpi-val mono mt-2">0.00 s</div><div id="k-avg" class="text-xs text-[color:var(--mute)] mt-2 mono">avg 0 ms / query</div></div>
+    <div class="panel p-4"><div class="text-xs text-[color:var(--mute)]">Cumulative API Dollars Saved</div><div id="k-usd" class="kpi-val mono mt-2 text-[color:var(--hit)]">$0.0000</div><div id="k-spent" class="text-xs text-[color:var(--mute)] mt-2 mono">$0.0000 spent · 0 tokens saved</div></div>
+  </section>
+
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <!-- Chat console -->
+    <section class="panel lg:col-span-7 flex flex-col" style="height:calc(100vh - 230px); min-height:560px;">
+      <div class="px-4 py-3 border-b border-[color:var(--line)] flex items-center justify-between">
+        <h2 class="font-semibold">Interactive Chat Console</h2>
+        <span class="text-xs text-[color:var(--mute)]">click any answer to inspect its trace</span>
+      </div>
+      <div id="log" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <div id="empty" class="text-sm text-[color:var(--mute)] leading-relaxed">
+          Ask the internal operations assistant about access policies, runbooks, or live service status.
+          A first-time question is a <span class="text-[color:var(--miss)]">cache miss</span> answered by the LLM agent;
+          a paraphrase of it is served from the Redis vector store as a <span class="text-[color:var(--hit)]">cache hit</span>.
+        </div>
+      </div>
+      <div class="px-4 pt-2 flex flex-wrap gap-2" id="chips"></div>
+      <form id="f" class="p-4 flex flex-col gap-2">
+        <div class="flex gap-2">
+          <input id="q" autocomplete="off" placeholder="How do I request access to the staging Kubernetes cluster?"
+            class="flex-1 bg-[#0d141c] border border-[color:var(--line)] rounded-lg px-3 py-2.5 text-sm outline-none focus:border-[#3b4b5c]" />
+          <button id="send" class="bg-[#1f6feb] hover:bg-[#2b7bf5] disabled:opacity-50 rounded-lg px-4 text-sm font-semibold">Send</button>
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs text-[color:var(--mute)] select-none w-fit">
+          <input id="bypass" type="checkbox" class="accent-[#a78bfa]" /> Force Cache Bypass
+          <span class="opacity-70">(skip lookup, regenerate, overwrite entry)</span>
+        </label>
+      </form>
+    </section>
+
+    <!-- Trace drawer -->
+    <aside class="panel lg:col-span-5 flex flex-col" style="height:calc(100vh - 230px); min-height:560px;">
+      <div class="px-4 py-3 border-b border-[color:var(--line)] flex items-center justify-between gap-3">
+        <h2 class="font-semibold">Trace Inspection Drawer</h2>
+        <a id="lf" target="_blank" rel="noopener" class="hidden text-xs font-semibold text-[color:var(--link)] hover:underline">Open trace in Langfuse ↗</a>
+      </div>
+      <div id="drawer" class="flex-1 overflow-y-auto p-4 text-sm">
+        <div class="text-[color:var(--mute)]">No trace selected yet. Send a query to see its execution waterfall.</div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd = (v, d=4) => "$" + Number(v || 0).toFixed(d);
+const ms = (v) => v == null ? "—" : (v >= 1000 ? (v/1000).toFixed(2) + " s" : Math.round(v) + " ms");
+const sessionId = "web-" + Math.random().toString(36).slice(2, 10);
+const results = [];
+
+const SUGGESTIONS = [
+  "How do I request access to the staging Kubernetes cluster?",
+  "What is the procedure to get permissions for the staging k8s environment?",
+  "How do I reset my password?",
+  "How can I reset my password?",
+  "What time is it right now?",
+  "What's the status of the payments service?",
+];
+$("chips").innerHTML = SUGGESTIONS.map(s => `<button type="button" class="chip">${esc(s)}</button>`).join("");
+$("chips").querySelectorAll("button").forEach(b => b.onclick = () => { $("q").value = b.textContent; $("q").focus(); });
+
+async function health() {
+  try {
+    const r = await fetch("/health"); const h = await r.json();
+    const ok = h.status === "ok";
+    const pill = (label, good) => `<span class="panel px-2.5 py-1 flex items-center gap-1.5"><i class="dot" style="background:${good ? "var(--hit)" : "#ef4444"}"></i>${esc(label)}</span>`;
+    $("status").innerHTML = [
+      pill("redis " + (h.redis || "?") + (h.redis_search ? " · search" : ""), ok && h.redis_search),
+      pill("tracing: " + h.tracing_backend, h.tracing_backend === "langfuse"),
+      pill("llm: " + h.llm_model, h.llm_configured),
+      pill("embed: " + (h.embedding_model || "").split("/").pop(), true),
+      pill("threshold ≥ " + h.similarity_threshold, true),
+    ].join("");
+  } catch (e) { $("status").innerHTML = `<span class="panel px-2.5 py-1 text-red-400">API unreachable</span>`; }
+}
+
+async function metrics() {
+  const m = await (await fetch("/api/metrics")).json();
+  $("k-total").textContent = m.total_queries;
+  $("k-split").textContent = `${m.cache_hits} hits · ${m.cache_misses} misses · ${m.cached_entries} cached`;
+  $("k-rate").textContent = m.cache_hit_rate_pct.toFixed(1) + "%";
+  $("k-byp").textContent = `${m.bypassed} bypassed`;
+  $("k-lat").textContent = m.latency_saved_seconds.toFixed(2) + " s";
+  $("k-avg").textContent = `avg ${Math.round(m.avg_latency_ms)} ms / query`;
+  $("k-usd").textContent = usd(m.cost_saved_usd, 4);
+  $("k-spent").textContent = `${usd(m.cost_spent_usd, 4)} spent · ${m.tokens_saved} tokens saved`;
+}
+
+function badge(r) {
+  if (r.cached) return `<span class="badge b-hit">⚡ CACHE HIT · Redis Vector Store · ${ms(r.latency_ms)} · ${usd(0)}</span>
+    <span class="text-xs mono text-[color:var(--mute)]">cosine ${r.similarity.toFixed(4)} ≥ ${r.threshold}</span>`;
+  const head = r.bypass_reason
+    ? `<span class="badge b-byp">↻ CACHE BYPASS · ${esc(r.bypass_reason)}</span> `
+    : "";
+  const sim = r.similarity != null ? `<span class="text-xs mono text-[color:var(--mute)]">nearest cosine ${r.similarity.toFixed(4)} &lt; ${r.threshold}</span>` : "";
+  return head + `<span class="badge b-miss">🤖 CACHE MISS · Frontier API · ${ms(r.latency_ms)} · ${usd(r.cost_usd)}</span> ` + sim;
+}
+
+function addUser(text) {
+  $("empty")?.remove();
+  $("log").insertAdjacentHTML("beforeend", `<div class="flex justify-end"><div class="max-w-[85%] bg-[#16212d] rounded-xl px-3.5 py-2.5 text-sm">${esc(text)}</div></div>`);
+}
+
+function addAnswer(r, idx) {
+  const el = document.createElement("div");
+  el.className = "msg-a rounded-xl px-3.5 py-3 bg-[#0d141c]";
+  el.dataset.idx = idx;
+  el.innerHTML = `<div class="flex flex-wrap items-center gap-2 mb-2">${badge(r)}</div>
+    <div class="text-sm whitespace-pre-wrap leading-relaxed">${esc(r.response)}</div>`;
+  el.onclick = () => select(idx);
+  $("log").appendChild(el);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+function addError(text) {
+  $("log").insertAdjacentHTML("beforeend", `<div class="rounded-xl px-3.5 py-3 text-sm border border-red-900 text-red-300">${esc(text)}</div>`);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+const COLORS = { agent:"#60a5fa", retriever:"#34d399", embedding:"#2dd4bf", span:"#94a3b8", generation:"#f59e0b", tool:"#a78bfa" };
+
+function select(idx) {
+  document.querySelectorAll(".msg-a").forEach(e => e.classList.toggle("sel", Number(e.dataset.idx) === idx));
+  const r = results[idx];
+  const lf = $("lf");
+  if (r.trace_url) { lf.href = r.trace_url; lf.classList.remove("hidden"); } else { lf.classList.add("hidden"); }
+  const total = Math.max(...r.waterfall.map(w => w.offset_ms + w.duration_ms), 0.001);
+  const simPct = r.similarity != null ? Math.max(0, Math.min(1, r.similarity)) * 100 : 0;
+  const gauge = r.similarity != null ? `
+    <div class="mt-1 mb-4">
+      <div class="flex justify-between text-xs text-[color:var(--mute)] mb-1"><span>cosine similarity of nearest cached query</span><span class="mono">${r.similarity.toFixed(4)}</span></div>
+      <div class="gauge"><span style="width:${simPct}%;background:${r.cached ? "var(--hit)" : "var(--miss)"}"></span><i style="left:${r.threshold*100}%"></i></div>
+      <div class="flex justify-between text-[10px] text-[color:var(--mute)] mt-1 mono"><span>0</span><span>threshold ${r.threshold} (distance ≤ ${(1-r.threshold).toFixed(2)})</span><span>1</span></div>
+    </div>` : "";
+  const kv = (k, v) => `<div class="text-[color:var(--mute)]">${k}</div><div class="mono text-right truncate" title="${esc(v)}">${esc(v)}</div>`;
+  const tok = r.cached ? `${r.tokens_saved} saved` : `${r.tokens.prompt} in / ${r.tokens.completion} out`;
+  const rows = r.waterfall.map(w => {
+    const left = (w.offset_ms / total) * 100, width = Math.max((w.duration_ms / total) * 100, 0.4);
+    const a = w.attributes || {};
+    const extra = [a.similarity != null ? "sim " + Number(a.similarity).toFixed(3) : null,
+      a.prompt_tokens != null ? `${a.prompt_tokens}+${a.completion_tokens} tok · ${usd(a.cost_usd, 5)}` : null,
+      a.status ? a.status : null, a.tool ? (a.cacheable ? "cacheable" : "live · not cacheable") : null].filter(Boolean).join(" · ");
+    return `<div class="py-1.5">
+      <div class="flex justify-between gap-2 text-xs">
+        <span style="padding-left:${w.depth * 14}px" class="truncate"><i class="dot mr-1.5" style="background:${COLORS[w.type] || "#94a3b8"}"></i>${esc(w.name)}</span>
+        <span class="mono text-[color:var(--mute)] shrink-0">${w.duration_ms.toFixed(1)} ms</span>
+      </div>
+      ${extra ? `<div class="text-[10px] mono text-[color:var(--mute)] mb-1" style="padding-left:${w.depth * 14 + 14}px">${esc(extra)}</div>` : ""}
+      <div class="wf-track"><div class="wf-bar" style="left:${left}%;width:${width}%;background:${COLORS[w.type] || "#94a3b8"}"></div></div>
+    </div>`;
+  }).join("");
+  $("drawer").innerHTML = `
+    <div class="flex flex-wrap items-center gap-2 mb-3">${badge(r)}</div>
+    ${gauge}
+    <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs mb-5">
+      ${kv("trace id", r.trace_id)}
+      ${kv("session", r.session_id)}
+      ${kv("matched query", r.matched_query || "—")}
+      ${kv("cache lookup", r.cache_lookup_ms != null ? r.cache_lookup_ms.toFixed(1) + " ms" : "skipped")}
+      ${kv("end-to-end latency", ms(r.latency_ms))}
+      ${kv("tokens", tok)}
+      ${kv("cost", r.cached ? usd(0) + " (saved " + usd(r.cost_saved_usd, 5) + ")" : usd(r.cost_usd, 5))}
+      ${kv("model", r.model)}
+      ${kv("written to cache", r.cached ? "—" : (r.cache_stored ? "yes (TTL 24h)" : "no · " + (r.not_stored_reason || "")))}
+      ${kv("tools", (r.tool_calls || []).map(t => t.tool).join(", ") || "—")}
+    </div>
+    <div class="text-xs uppercase tracking-wider text-[color:var(--mute)] mb-2">Execution waterfall</div>
+    <div id="wf">${rows}</div>
+    <div class="text-[10px] text-[color:var(--mute)] mt-3">${r.trace_url ? "Full trace exported to Langfuse." : "Langfuse keys not configured: showing the local span recorder only."}</div>`;
+}
+
+$("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const text = $("q").value.trim();
+  if (!text) return;
+  $("send").disabled = true; $("q").value = "";
+  addUser(text);
+  try {
+    const r = await fetch("/api/chat", { method:"POST", headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ message:text, session_id:sessionId, force_refresh:$("bypass").checked }) });
+    const body = await r.json();
+    if (!r.ok) { addError(body.detail || ("HTTP " + r.status)); return; }
+    results.push(body); const idx = results.length - 1;
+    addAnswer(body, idx); select(idx);
+    metrics();
+  } catch (err) { addError(String(err)); }
+  finally { $("send").disabled = false; $("q").focus(); }
+};
+
+health(); metrics(); setInterval(health, 30000);
+</script>
+</body>
+</html>

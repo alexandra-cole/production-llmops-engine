@@ -1,0 +1,46 @@
+[project]
+name = "production-llmops-engine"
+version = "1.0.0"
+description = "Production LLMOps engine: Redis vector semantic cache, Langfuse distributed tracing, FastAPI agent backend, Docker deployment."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "openai>=1.50",
+    "redis>=5.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "sentence-transformers>=3.0",
+    "torch>=2.2",
+    "numpy>=1.26",
+    "langfuse>=3.0",
+    "python-dotenv>=1.0",
+    "httpx>=0.27",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+# CPU-only PyTorch on Linux (Docker / cloud). The default PyPI wheel for Linux
+# bundles several GB of CUDA libraries this service never uses.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = ["ignore::DeprecationWarning"]

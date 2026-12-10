@@ -1,0 +1,78 @@
+name: production-llmops-engine
+
+services:
+  # ---------------------------------------------------------------------------
+  # FastAPI agent backend + cockpit UI (public)
+  # ---------------------------------------------------------------------------
+  api:
+    build:
+      context: .
+      target: runtime
+    image: production-llmops-engine:latest
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0     # service DNS name on the backend network
+      ENVIRONMENT: production
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 3
+    networks: [frontend, backend]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Redis Stack (RediSearch vector index) - private, never exposed publicly
+  # ---------------------------------------------------------------------------
+  redis:
+    image: redis/redis-stack-server:latest
+    environment:
+      REDIS_ARGS: "--appendonly yes --save 60 1000"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [backend]
+    # Only bound to localhost, so `uv run pytest` on the host can reach it.
+    ports:
+      - "127.0.0.1:6379:6379"
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Test runner: `docker compose --profile test run --rm tests`
+  # ---------------------------------------------------------------------------
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      API_BASE_URL: http://api:8000      # test_health_e2e hits the running container
+      ENVIRONMENT: test
+    depends_on:
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    networks: [backend]
+
+networks:
+  frontend: {}
+  backend:
+    # The API joins both networks; Redis is only reachable from the backend network.
+    driver: bridge
+
+volumes:
+  redis-data: {}

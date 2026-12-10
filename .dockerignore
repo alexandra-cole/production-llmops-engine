@@ -1,0 +1,24 @@
+# secrets: never copied into an image layer
+.env
+.env.*
+!.env.example
+
+# local environments / caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# repo metadata and non-runtime material
+.git/
+.github/
+.gitignore
+docs/
+*.md
+!README.md
+Dockerfile
+docker-compose*.yml
+.DS_Store
