@@ -158,11 +158,21 @@ FT.SEARCH ... "*=>[KNN 1 @embedding $vec EF_RUNTIME $ef AS vector_distance]"
 
 **Why 0.95.** `scripts/calibrate_threshold.py` embeds labelled pairs (exact, close paraphrase, loose paraphrase, related-but-different intent, unrelated) and prints each similarity, distance and verdict. With sentence embeddings, close paraphrases that keep the wording ("How do I…" / "How can I…") score highest. Heavily reworded questions score lower, in the same range as *different questions about the same topic* ("reset my password" vs "reset my VPN connection"). A threshold low enough to catch loose rewrites would also start serving one question's answer to a different question. An answer to the wrong question is worse than a missed saving, so the cache keeps the strict 0.95 and accepts a lower hit rate in exchange for no false-positive collisions.
 
-Calibration run (`uv run python scripts/calibrate_threshold.py`, all-MiniLM-L6-v2):
+Calibration run (`scripts/calibrate_threshold.py`, all-MiniLM-L6-v2, threshold 0.95 → hit iff distance ≤ 0.05):
 
-```
-<paste the script's table here>
-```
+| Pair type | Example | Similarity | Distance | Fixed check | Draft's inverted check |
+|---|---|---|---|---|---|
+| exact | "How do I request access to the staging Kubernetes cluster?" ×2 | 1.0000 | 0.0000 | HIT | miss |
+| case / punctuation | "How do I reset my password?" vs "how do i reset my password" | 1.0000 | 0.0000 | HIT | miss |
+| close paraphrase | "How do I reset my password?" vs "How can I reset my password?" | 0.9915 | 0.0085 | HIT | miss |
+| close paraphrase | "How do I request access…" vs "How can I request access…" | 0.9975 | 0.0025 | HIT | miss |
+| loose paraphrase | "…reset my password?" vs "What are the steps to change my login password?" | 0.7516 | 0.2484 | miss | miss |
+| loose paraphrase | "…staging Kubernetes cluster?" vs "What is the procedure to get permissions for the staging k8s environment?" | 0.6364 | 0.3636 | miss | miss |
+| related, different intent | "…reset my password?" vs "How do I reset my VPN connection?" | 0.4248 | 0.5752 | miss | miss |
+| dissimilar | "…reset my password?" vs "What is on the cafeteria lunch menu this Friday?" | −0.0106 | 1.0106 | miss | **HIT** |
+| dissimilar | "…staging Kubernetes cluster?" vs "Summarise the redis failover runbook" | 0.1184 | 0.8816 | miss | miss |
+
+Close paraphrases clear 0.95 with room to spare (0.99+). The loosest *same-intent* rewrite (0.75) scores barely above a *different-intent* question on the same topic (0.42 for the VPN reset), so a threshold low enough to catch loose rewrites would start serving wrong answers. The last column shows the AI draft's bug in action: it misses every genuine match and "hits" the completely unrelated cafeteria question.
 
 **Cache-bypass policy** (`src/cache/policy.py`). Some queries never read or write the cache:
 
@@ -189,7 +199,8 @@ Copy `.env.example` to `.env`. `.env` is git-ignored and docker-ignored.
 | `EMBEDDING_MODEL` | no | `sentence-transformers/all-MiniLM-L6-v2` | Model name (also part of the index name). |
 | `HNSW_M`, `HNSW_EF_CONSTRUCTION`, `HNSW_EF_RUNTIME` | no | `16`, `200`, `10` | Index tuning. |
 | `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` | for tracing | none | Langfuse project keys. If unset, tracing stays local (cockpit waterfall only). |
-| `LANGFUSE_HOST` | no | `https://cloud.langfuse.com` | Use `https://us.cloud.langfuse.com` for a US-region project. |
+| `LANGFUSE_HOST` | no | `https://cloud.langfuse.com` | Use `https://us.cloud.langfuse.com` for a US-region project. (Langfuse's own snippets call this `LANGFUSE_BASE_URL`.) |
+| `LANGFUSE_PROJECT_ID` | no | none | The id in your Langfuse project URL (`…/project/<id>/…`). Builds the cockpit's "Open trace in Langfuse" link locally. |
 | `ADMIN_TOKEN` | no | unset | Enables `DELETE /api/cache` (header `X-Admin-Token`) for resetting demos. |
 | `MODEL_PRICING_JSON` | no | none | Override prices, e.g. `{"gpt-4o-mini": [0.15, 0.60]}` (USD per 1M input/output tokens). |
 

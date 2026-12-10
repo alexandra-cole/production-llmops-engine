@@ -9,10 +9,11 @@ Plan for about 30 minutes. The first Railway build takes 5 to 8 minutes because 
 1. Sign up at **https://cloud.langfuse.com** (EU) or **https://us.cloud.langfuse.com** (US). Pick one and remember it, because the keys only work on that host.
 2. Create an organization, then a project named `production-llmops-engine`.
 3. Go to **Project Settings → API Keys → Create new API keys**. Copy:
-   * Public key `pk-lf-…` → `LANGFUSE_PUBLIC_KEY`
    * Secret key `sk-lf-…` → `LANGFUSE_SECRET_KEY` (shown once)
-   * Host → `LANGFUSE_HOST` (`https://cloud.langfuse.com` or `https://us.cloud.langfuse.com`)
-4. Put the three values in your local `.env`.
+   * Public key `pk-lf-…` → `LANGFUSE_PUBLIC_KEY`. Copy it from the **Public Key column of the API keys table** with its copy icon. Langfuse's generated `.env` snippet may show the *project id* (e.g. `cmx…`) in that slot instead, and with that value no traces arrive.
+   * Host → `LANGFUSE_HOST` (`https://cloud.langfuse.com` or `https://us.cloud.langfuse.com`; Langfuse's snippet calls it `LANGFUSE_BASE_URL`)
+   * Project id (the part after `/project/` in the browser's address bar) → `LANGFUSE_PROJECT_ID`
+4. Put the four values in your local `.env`.
 5. Smoke test locally: `docker compose up --build -d`, send one question in the cockpit at http://localhost:8000, then open Langfuse → **Tracing → Traces**. An `ops-assistant-request` trace should appear within a few seconds. In the cockpit, the status pill should read `tracing: langfuse`.
 
 **For the submission's "Observability Dashboard URL":** open a trace in Langfuse, click **Share** (globe icon) to make that single trace public, and copy its URL. Also save screenshots of a cache-miss and a cache-hit trace into `docs/images/` and commit them.
@@ -60,9 +61,10 @@ Optional but recommended: run `uv lock` locally first and commit `uv.lock`, so t
    | `OPENAI_MODEL` | `gpt-4o-mini` |
    | `REDIS_URL` | `redis://default:${{redis.REDIS_PASSWORD}}@${{redis.RAILWAY_PRIVATE_DOMAIN}}:6379/0` |
    | `SEMANTIC_CACHE_THRESHOLD` | `0.95` |
-   | `LANGFUSE_PUBLIC_KEY` | `pk-lf-…` |
+   | `LANGFUSE_PUBLIC_KEY` | `pk-lf-…` (from the API keys table) |
    | `LANGFUSE_SECRET_KEY` | `sk-lf-…` |
    | `LANGFUSE_HOST` | `https://cloud.langfuse.com` (or the US host) |
+   | `LANGFUSE_PROJECT_ID` | the id after `/project/` in your Langfuse URL |
    | `ENVIRONMENT` | `production` |
    | `ADMIN_TOKEN` | optional: any random string, lets you reset the demo |
 
@@ -111,7 +113,8 @@ This clears the cached answers and zeroes the savings counters, so the video sta
 | `unknown command 'FT.INFO'` / `FT.CREATE` in the logs | You're on plain Redis. Use the `redis/redis-stack-server` image. |
 | `NOAUTH Authentication required` | `REDIS_URL` is missing `default:<password>@`. |
 | Cockpit shows `tracing: local` | The Langfuse keys aren't set on the API service, or they contain the `your_…` placeholders. |
-| Traces never show up in Langfuse | `LANGFUSE_HOST` region doesn't match the project (EU keys on the US host, or the reverse). |
+| Traces never show up in Langfuse | Public key isn't the `pk-lf-…` value from the API keys table, or `LANGFUSE_HOST` region doesn't match the project (EU keys on the US host, or the reverse). |
+| No "Open trace in Langfuse" link | Set `LANGFUSE_PROJECT_ID`. |
 | Cache miss returns `503 OPENAI_API_KEY is not configured` | Set `OPENAI_API_KEY` on the API service and redeploy. |
 | First hit after a deploy is slower | The first query warms the CPU caches. Hits settle at their normal latency after one or two queries. |
 | Build is very slow or huge | Make sure `pyproject.toml` still contains the `pytorch-cpu` index block, otherwise Linux pulls CUDA wheels. |
