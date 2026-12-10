@@ -42,9 +42,9 @@ Optional but recommended: run `uv lock` locally first and commit `uv.lock`, so t
    | Name | Value |
    |---|---|
    | `REDIS_PASSWORD` | a long random string (e.g. from `openssl rand -hex 24`) |
-   | `REDIS_ARGS` | `--requirepass ${{REDIS_PASSWORD}} --appendonly yes --bind * -::*` |
+   | `REDIS_ARGS` | `--requirepass ${{REDIS_PASSWORD}} --appendonly yes --bind 0.0.0.0 ::` |
 
-   `--bind * -::*` makes Redis listen on IPv4 and IPv6, which Railway's private network needs.
+   `--bind 0.0.0.0 ::` makes Redis listen on IPv4 and IPv6, which Railway's private network needs. Don't use the `*` wildcard form: the image's entrypoint passes `REDIS_ARGS` through the shell unquoted, so `*` gets expanded into file names and Redis listens on the wrong addresses.
 4. Right-click the service → **Attach Volume**, mount path **`/data`**. This keeps the cache across redeploys.
 5. Do **not** generate a public domain for Redis. Only the API should be reachable from the internet.
 
@@ -66,9 +66,10 @@ Optional but recommended: run `uv lock` locally first and commit `uv.lock`, so t
    | `LANGFUSE_HOST` | `https://cloud.langfuse.com` (or the US host) |
    | `LANGFUSE_PROJECT_ID` | the id after `/project/` in your Langfuse URL |
    | `ENVIRONMENT` | `production` |
+   | `PORT` | `8000` (pins the port so it matches the domain's target port and the healthcheck) |
    | `ADMIN_TOKEN` | optional: any random string, lets you reset the demo |
 
-   Railway injects `PORT` itself. The container's start command already listens on `$PORT`.
+   The container listens on `$PORT`. Railway would otherwise pick its own port (8080), which wouldn't match a domain created with target port 8000, so `PORT=8000` is set explicitly.
 3. **Settings → Deploy → Healthcheck Path** = `/health`.
 4. **Settings → Networking → Generate Domain**. You get `https://<something>.up.railway.app`. If Railway asks for a port, enter `8000`.
 5. Memory: PyTorch plus MiniLM uses about 600 to 900 MB of RAM, which the Hobby plan allows. If the service restarts with an out-of-memory error, raise the memory limit in **Settings → Resources**.
@@ -109,7 +110,8 @@ This clears the cached answers and zeroes the savings counters, so the video sta
 
 | Symptom | Cause and fix |
 |---|---|
-| `/health` → `503`, `redis: unreachable` | `REDIS_URL` is wrong or Redis isn't listening on the private network. Check that the service is named `redis`, that `REDIS_ARGS` includes `--bind * -::*`, and that the password matches. |
+| `/health` → `503`, `redis: unreachable`, or "Redis index not ready at startup" with a connection traceback | `REDIS_URL` is wrong or Redis isn't listening on the private network. Check that the service is named `redis`, that `REDIS_ARGS` ends in `--bind 0.0.0.0 ::`, and that the password matches. |
+| Healthcheck fails with `connection refused` on port 8080 | The app is on Railway's default port. Add `PORT=8000` to the API service variables. |
 | `unknown command 'FT.INFO'` / `FT.CREATE` in the logs | You're on plain Redis. Use the `redis/redis-stack-server` image. |
 | `NOAUTH Authentication required` | `REDIS_URL` is missing `default:<password>@`. |
 | Cockpit shows `tracing: local` | The Langfuse keys aren't set on the API service, or they contain the `your_…` placeholders. |
