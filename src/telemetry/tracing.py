@@ -154,6 +154,8 @@ class Tracer:
                 log.exception("Langfuse init failed; continuing with local tracing only")
                 self._lf = None
         self._host = getattr(settings, "langfuse_host", "") if settings else ""
+        self._project_id = getattr(settings, "langfuse_project_id", None) if settings else None
+        self._url_warned = False
         self._recent: "OrderedDict[str, SpanRecord]" = OrderedDict()
         self._keep_last = keep_last
         self.orphaned_spans: list[SpanRecord] = []
@@ -254,14 +256,25 @@ class Tracer:
         return self._recent.get(trace_id)
 
     def trace_url(self, trace_id: str) -> str | None:
-        """Deep link into the Langfuse UI. The first call fetches the project id
-        (one HTTP request); it is cached by the SDK afterwards."""
+        """Deep link into the Langfuse UI.
+
+        With LANGFUSE_PROJECT_ID set the URL is built locally (no network call).
+        Otherwise the SDK looks the project id up once via the API and caches it.
+        """
         if self._lf is None:
             return None
+        if self._project_id and self._host:
+            return f"{self._host}/project/{self._project_id}/traces/{trace_id}"
         try:
-            return self._lf.get_trace_url(trace_id=trace_id)
-        except Exception:
-            log.debug("could not build trace url", exc_info=True)
+            url = self._lf.get_trace_url(trace_id=trace_id)
+            if url is None:
+                raise RuntimeError("Langfuse API returned no project for these keys")
+            return url
+        except Exception as exc:
+            if not self._url_warned:  # log once, not on every request
+                self._url_warned = True
+                log.warning("Langfuse trace links unavailable (%s: %s). Traces are still exported; "
+                            "set LANGFUSE_PROJECT_ID to build links locally.", type(exc).__name__, exc)
             return None
 
     def flush(self) -> None:

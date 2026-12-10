@@ -53,6 +53,9 @@ class Settings(BaseSettings):
     langfuse_public_key: SecretStr | None = None
     langfuse_secret_key: SecretStr | None = None
     langfuse_host: str = "https://cloud.langfuse.com"
+    # Optional: the id in your Langfuse URL (.../project/<id>/...). When set, trace
+    # deep links are built locally instead of via an API lookup.
+    langfuse_project_id: str | None = None
 
     # --- Ops ---------------------------------------------------------------
     admin_token: SecretStr | None = None  # enables DELETE /api/cache when set

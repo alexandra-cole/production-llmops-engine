@@ -99,6 +99,7 @@ const usd = (v, d=4) => "$" + Number(v || 0).toFixed(d);
 const ms = (v) => v == null ? "—" : (v >= 1000 ? (v/1000).toFixed(2) + " s" : Math.round(v) + " ms");
 const sessionId = "web-" + Math.random().toString(36).slice(2, 10);
 const results = [];
+let tracingBackend = "local";
 
 const SUGGESTIONS = [
   "How do I request access to the staging Kubernetes cluster?",
@@ -115,6 +116,7 @@ async function health() {
   try {
     const r = await fetch("/health"); const h = await r.json();
     const ok = h.status === "ok";
+    tracingBackend = h.tracing_backend;
     const pill = (label, good) => `<span class="panel px-2.5 py-1 flex items-center gap-1.5"><i class="dot" style="background:${good ? "var(--hit)" : "#ef4444"}"></i>${esc(label)}</span>`;
     $("status").innerHTML = [
       pill("redis " + (h.redis || "?") + (h.redis_search ? " · search" : ""), ok && h.redis_search),
@@ -218,7 +220,7 @@ function select(idx) {
     </div>
     <div class="text-xs uppercase tracking-wider text-[color:var(--mute)] mb-2">Execution waterfall</div>
     <div id="wf">${rows}</div>
-    <div class="text-[10px] text-[color:var(--mute)] mt-3">${r.trace_url ? "Full trace exported to Langfuse." : "Langfuse keys not configured: showing the local span recorder only."}</div>`;
+    <div class="text-[10px] text-[color:var(--mute)] mt-3">${r.trace_url ? "Full trace exported to Langfuse." : (tracingBackend === "langfuse" ? "Trace exported to Langfuse (find it by trace id); set LANGFUSE_PROJECT_ID to enable the direct link." : "Langfuse keys not configured: showing the local span recorder only.")}</div>`;
 }
 
 $("f").onsubmit = async (e) => {
