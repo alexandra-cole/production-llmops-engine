@@ -11,8 +11,8 @@ The **LLMOps Live Operations Cockpit** web UI at `/` (the spec's *FastAPI + HTML
 
 | | |
 |---|---|
-| **Live deployment** | `https://<your-app>.up.railway.app` |
-| **Observability** | Langfuse Cloud (see `docs/images/` for trace screenshots) |
+| **Live deployment** | https://production-llmops-engine-production-4625745a.up.railway.app |
+| **Observability** | [Public Langfuse trace (cache miss, full waterfall)](https://us.cloud.langfuse.com/project/cmxi46txt03yxad0kciwnj8we/traces/bce083f905d6b6a42053b9909b8b418d) |
 | **Video walkthrough** | `https://youtu.be/<id>` |
 
 ---
